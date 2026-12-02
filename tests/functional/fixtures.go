@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net"
+	"net/http"
 	"net/url"
 	"os"
 	"strings"
@@ -374,6 +375,7 @@ func startServer(t *testing.T, ctx context.Context, srv *server.Server, addr str
 	return func() {
 		cancel()
 		<-done
+		http.DefaultClient.CloseIdleConnections()
 	}
 }
 
