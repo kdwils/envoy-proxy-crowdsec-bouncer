@@ -67,6 +67,8 @@ export ENVOY_BOUNCER_SERVER_RATELIMITCLEANUPINTERVAL=1m
 | `lapiURL` | string | `""` | Yes (when enabled) | CrowdSec LAPI URL |
 | `metrics` | bool | `false` | No | Enable metrics reporting to CrowdSec |
 | `tickerInterval` | duration | `"10s"` | No | Interval to fetch decisions from LAPI |
+| `httpTimeout` | duration | `"20s"` | No | Maximum time for a LAPI request, including reading the response body |
+| `syncTimeout` | duration | `"40s"` | No | Maximum time between successful LAPI responses before the stream is marked disconnected |
 | `metricsInterval` | duration | `"15m"` | No | Interval to report metrics to LAPI |
 | `banStatusCode` | int | `403` | No | HTTP status code for ban responses |
 | `tls.enabled` | bool | `false` | No | Enable mTLS authentication with LAPI (mutually exclusive with `apiKey`) |
@@ -83,6 +85,8 @@ bouncer:
   lapiURL: "http://crowdsec:8080"
   metrics: false
   tickerInterval: "10s"
+  httpTimeout: "20s"
+  syncTimeout: "40s"
   metricsInterval: "15m"
   banStatusCode: 403
   tls:
@@ -98,6 +102,8 @@ export ENVOY_BOUNCER_BOUNCER_ENABLED=true
 export ENVOY_BOUNCER_BOUNCER_APIKEY=your-lapi-bouncer-api-key
 export ENVOY_BOUNCER_BOUNCER_LAPIURL=http://crowdsec:8080
 export ENVOY_BOUNCER_BOUNCER_TICKERINTERVAL=10s
+export ENVOY_BOUNCER_BOUNCER_HTTPTIMEOUT=20s
+export ENVOY_BOUNCER_BOUNCER_SYNCTIMEOUT=40s
 export ENVOY_BOUNCER_BOUNCER_METRICSINTERVAL=10m
 export ENVOY_BOUNCER_BOUNCER_METRICS=false
 export ENVOY_BOUNCER_BOUNCER_BANSTATUSCODE=403

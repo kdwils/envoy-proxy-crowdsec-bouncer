@@ -3,12 +3,19 @@ package decisions
 import (
 	"context"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/crowdsecurity/crowdsec/pkg/apiclient"
 	"github.com/crowdsecurity/crowdsec/pkg/models"
 	"github.com/kdwils/envoy-proxy-bouncer/config"
 	"github.com/kdwils/envoy-proxy-bouncer/pkg/crowdsec"
+	"github.com/kdwils/envoy-proxy-bouncer/recorder"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/testutil"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -762,5 +769,64 @@ func TestCache_ActiveDecisionsByOriginRemediationIPType(t *testing.T) {
 				Labels: map[string]string{"origin": "cscli", "ip_type": "ipv4"},
 			},
 		}, metricsService.GetSnapshot())
+	})
+}
+
+func TestCache_Sync(t *testing.T) {
+	t.Run("recovers after EOF and stalled responses", func(t *testing.T) {
+		const decision = `{"duration":"1h","origin":"cscli","scenario":"test/stale-reconnect","scope":"Ip","type":"ban","value":"192.0.2.1"}`
+
+		var requests atomic.Int32
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			switch requests.Add(1) {
+			case 1:
+				w.Header().Set("Connection", "close")
+				fmt.Fprintf(w, `{"deleted":null,"new":[%s]}`, decision)
+			case 2:
+				conn, _, err := w.(http.Hijacker).Hijack()
+				if err != nil {
+					return
+				}
+				_ = conn.Close()
+			case 3, 4:
+				w.(http.Flusher).Flush()
+				<-r.Context().Done()
+			default:
+				fmt.Fprintf(w, `{"deleted":[%s],"new":null}`, decision)
+			}
+		}))
+
+		t.Cleanup(srv.Close)
+
+		rec, err := recorder.New(prometheus.NewRegistry())
+		require.NoError(t, err)
+		m := rec.GetMetrics()
+		dc, err := NewCache(config.Bouncer{
+			ApiKey:         "test-key",
+			LAPIURL:        srv.URL,
+			TickerInterval: "50ms",
+			HTTPTimeout:    time.Second,
+			SyncTimeout:    1100 * time.Millisecond,
+		}, nil, rec)
+		require.NoError(t, err)
+
+		go dc.Sync(t.Context())
+
+		require.Eventually(t, func() bool {
+			return dc.Size() == 1
+		}, 2*time.Second, 10*time.Millisecond)
+		require.Eventually(t, func() bool {
+			return testutil.ToFloat64(m.LAPIStreamConnected) == 1
+		}, 2*time.Second, 10*time.Millisecond)
+		require.Eventually(t, func() bool {
+			return testutil.ToFloat64(m.LAPIStreamConnected) == 0
+		}, 4*time.Second, 20*time.Millisecond)
+		require.Eventually(t, func() bool {
+			return dc.Size() == 0
+		}, 4*time.Second, 20*time.Millisecond)
+		require.Eventually(t, func() bool {
+			return testutil.ToFloat64(m.LAPIStreamConnected) == 1
+		}, 2*time.Second, 10*time.Millisecond)
+		assert.GreaterOrEqual(t, requests.Load(), int32(5))
 	})
 }

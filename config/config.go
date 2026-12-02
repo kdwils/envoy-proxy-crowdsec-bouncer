@@ -94,6 +94,8 @@ type Bouncer struct {
 	Name            string        `yaml:"name" json:"name"`
 	Metrics         bool          `yaml:"metrics" json:"metrics"`
 	TickerInterval  string        `yaml:"tickerInterval" json:"tickerInterval"`
+	HTTPTimeout     time.Duration `yaml:"httpTimeout" json:"httpTimeout"`
+	SyncTimeout     time.Duration `yaml:"syncTimeout" json:"syncTimeout"`
 	MetricsInterval time.Duration `yaml:"metricsInterval" json:"metricsInterval"`
 	ApiKey          string        `yaml:"apiKey" json:"apiKey"`
 	LAPIURL         string        `yaml:"lapiUrl" json:"lapiUrl"`
@@ -237,6 +239,8 @@ func GetViper(cfgFile string) *viper.Viper {
 	v.SetDefault("bouncer.name", "envoy-proxy-crowdsec-bouncer")
 	v.SetDefault("bouncer.metrics", false)
 	v.SetDefault("bouncer.tickerInterval", "10s")
+	v.SetDefault("bouncer.httpTimeout", "20s")
+	v.SetDefault("bouncer.syncTimeout", "40s")
 	v.SetDefault("bouncer.metricsInterval", "15m")
 	v.SetDefault("bouncer.banStatusCode", 403)
 	v.SetDefault("bouncer.tls.enabled", false)
