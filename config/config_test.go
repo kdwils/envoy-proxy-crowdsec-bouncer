@@ -171,6 +171,8 @@ func TestNew(t *testing.T) {
 		v.Set("exemptIPs", []string{"10.0.0.0/8"})
 		v.Set("bouncer.metrics", true)
 		v.Set("bouncer.tickerInterval", "30s")
+		v.Set("bouncer.httpTimeout", "1s")
+		v.Set("bouncer.syncTimeout", "2s")
 		v.Set("waf.enabled", true)
 		v.Set("waf.apiKey", "test-key")
 		v.Set("waf.appSecURL", "http://test.com")
@@ -198,6 +200,8 @@ func TestNew(t *testing.T) {
 				Enabled:         false,
 				Metrics:         true,
 				TickerInterval:  "30s",
+				HTTPTimeout:     time.Second,
+				SyncTimeout:     2 * time.Second,
 				MetricsInterval: 0,
 				ApiKey:          "test-key",
 				LAPIURL:         "http://test.com",
@@ -346,6 +350,8 @@ func TestGetViper(t *testing.T) {
 				Name:            "envoy-proxy-crowdsec-bouncer",
 				Metrics:         false,
 				TickerInterval:  "10s",
+				HTTPTimeout:     20 * time.Second,
+				SyncTimeout:     40 * time.Second,
 				MetricsInterval: 15 * time.Minute,
 				ApiKey:          "",
 				LAPIURL:         "",

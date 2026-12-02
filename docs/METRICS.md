@@ -20,7 +20,7 @@ All metrics use the `bouncer_` namespace.
 
 | Metric | Type | Labels | Description |
 |--------|------|--------|-------------|
-| `bouncer_lapi_stream_connected` | Gauge | — | Whether the LAPI decision stream is connected (`1`) or not (`0`) |
+| `bouncer_lapi_stream_connected` | Gauge | — | Whether a successful LAPI decision-stream response arrived within `bouncer.syncTimeout` (`1`) or not (`0`) |
 | `bouncer_lapi_last_sync_timestamp_seconds` | Gauge | — | Unix timestamp of the last successful LAPI decision sync |
 | `bouncer_lapi_decisions_added_total` | Counter | `origin` | Decisions added to the cache, labeled by origin |
 | `bouncer_lapi_decisions_deleted_total` | Counter | `origin` | Decisions removed from the cache, labeled by origin |

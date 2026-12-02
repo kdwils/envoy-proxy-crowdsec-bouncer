@@ -7,6 +7,7 @@ import (
 	"net/netip"
 	"strings"
 	"sync/atomic"
+	"time"
 
 	"github.com/crowdsecurity/crowdsec/pkg/models"
 	csbouncer "github.com/crowdsecurity/go-cs-bouncer"
@@ -40,6 +41,7 @@ type Cache struct {
 	prom           *recorder.Recorder
 	knownOrigins   *cache.Cache[string, struct{}]
 	syncComplete   atomic.Bool
+	syncTimeout    time.Duration
 	cidrs          atomic.Pointer[bart.Table[models.Decision]]
 }
 
@@ -58,6 +60,7 @@ func NewCache(cfg config.Bouncer, metricsService *crowdsec.MetricsService, prom 
 		MetricsService: metricsService,
 		prom:           prom,
 		knownOrigins:   cache.New[string, struct{}](),
+		syncTimeout:    cfg.SyncTimeout,
 	}
 
 	return dc, nil
@@ -79,10 +82,14 @@ func newStreamBouncer(cfg config.Bouncer) (*csbouncer.StreamBouncer, error) {
 		v := cfg.TLS.InsecureSkipVerify
 		b.InsecureSkipVerify = &v
 	}
+
 	b.RetryInitialConnect = true
 
-	err := b.Init()
-	return b, err
+	if err := b.Init(); err != nil {
+		return b, err
+	}
+	b.APIClient.GetClient().Timeout = cfg.HTTPTimeout
+	return b, nil
 }
 
 func NewLiveBouncer(cfg config.Bouncer) (*csbouncer.LiveBouncer, error) {
@@ -330,12 +337,19 @@ func (dc *Cache) Sync(ctx context.Context) error {
 		dc.stream.Run(ctx)
 	}()
 
+	staleTimer := time.NewTimer(dc.syncTimeout)
+	defer staleTimer.Stop()
+
 	for {
 		select {
 		case <-ctx.Done():
 			logger.Debug("sync context done")
 			dc.prom.SetLAPIStreamConnected(false)
 			return nil
+		case <-staleTimer.C:
+			logger.Warn("decision sync is stale", slog.Duration("syncTimeout", dc.syncTimeout))
+			dc.prom.SetLAPIStreamConnected(false)
+			staleTimer.Reset(dc.syncTimeout)
 		case d, ok := <-dc.stream.Stream:
 			if !ok {
 				logger.Warn("decision stream closed; stopping sync")
@@ -386,14 +400,15 @@ func (dc *Cache) Sync(ctx context.Context) error {
 
 			dc.reconcileActiveDecisionMetrics()
 
+			staleTimer.Reset(dc.syncTimeout)
 			dc.prom.SetLAPILastSyncTimestamp()
+			dc.prom.SetLAPIStreamConnected(true)
 
 			if cidrChanged {
 				dc.cidrs.Store(dc.buildIndex(ctx))
 			}
 
 			if dc.syncComplete.CompareAndSwap(false, true) {
-				dc.prom.SetLAPIStreamConnected(true)
 				logger.Info("initial decision sync complete")
 			}
 		}
