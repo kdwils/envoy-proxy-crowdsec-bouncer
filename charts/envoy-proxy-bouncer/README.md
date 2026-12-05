@@ -1,6 +1,6 @@
 # envoy-proxy-bouncer
 
-![Version: 0.8.4](https://img.shields.io/badge/Version-0.8.4-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.8.4](https://img.shields.io/badge/AppVersion-v0.8.4-informational?style=flat-square)
+![Version: 0.8.5](https://img.shields.io/badge/Version-0.8.5-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.8.5](https://img.shields.io/badge/AppVersion-v0.8.5-informational?style=flat-square)
 
 A Helm chart for CrowdSec Envoy Proxy Bouncer
 
@@ -17,10 +17,12 @@ A Helm chart for CrowdSec Envoy Proxy Bouncer
 | config.bouncer.apiKeySecretRef.key | string | `""` |  |
 | config.bouncer.apiKeySecretRef.name | string | `""` |  |
 | config.bouncer.enabled | bool | `true` |  |
+| config.bouncer.httpTimeout | string | `"20s"` |  |
 | config.bouncer.lapiURL | string | `""` |  |
 | config.bouncer.metrics | bool | `false` |  |
 | config.bouncer.metricsInterval | string | `"15m"` |  |
 | config.bouncer.name | string | `"envoy-proxy-crowdsec-bouncer"` |  |
+| config.bouncer.syncTimeout | string | `"40s"` |  |
 | config.bouncer.tickerInterval | string | `"10s"` |  |
 | config.bouncer.tls.caPath | string | `"/app/tls/ca.crt"` |  |
 | config.bouncer.tls.certPath | string | `"/app/tls/tls.crt"` |  |
@@ -60,16 +62,16 @@ A Helm chart for CrowdSec Envoy Proxy Bouncer
 | config.prometheus.serviceMonitor.prometheusMatchLabels | object | `{}` |  |
 | config.prometheus.serviceMonitor.scrapeTimeout | string | `"10s"` |  |
 | config.server.grpcPort | int | `8080` |  |
-| config.server.httpPort | int | `8081` |  |
-| config.server.logLevel | string | `"info"` |  |
-| config.server.httpReadTimeout | string | `"5s"` |  |
-| config.server.httpWriteTimeout | string | `"10s"` |  |
 | config.server.httpIdleTimeout | string | `"120s"` |  |
 | config.server.httpMaxHeaderBytes | int | `1048576` |  |
-| config.server.rateLimitRequestsPerSecond | float | `10.0` |  |
+| config.server.httpPort | int | `8081` |  |
+| config.server.httpReadTimeout | string | `"5s"` |  |
+| config.server.httpWriteTimeout | string | `"10s"` |  |
+| config.server.logLevel | string | `"info"` |  |
 | config.server.rateLimitBurst | int | `20` |  |
-| config.server.rateLimitTTL | string | `"5m"` |  |
 | config.server.rateLimitCleanupInterval | string | `"1m"` |  |
+| config.server.rateLimitRequestsPerSecond | float | `10` |  |
+| config.server.rateLimitTTL | string | `"5m"` |  |
 | config.templates.captchaTemplateHeaders | string | `""` |  |
 | config.templates.captchaTemplatePath | string | `""` |  |
 | config.templates.deniedTemplateHeaders | string | `""` |  |

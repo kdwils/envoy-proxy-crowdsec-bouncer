@@ -57,6 +57,8 @@ config:
     metricsInterval: "15m" # @schema default: "15m"
     lapiURL: "" # @schema default: "http://crowdsec-service:8080"
     tickerInterval: "10s" # @schema default: "10s"
+    httpTimeout: "20s" # @schema default: "20s"
+    syncTimeout: "40s" # @schema default: "40s"
     apiKey: "" # @schema default: ""
     apiKeySecretRef: # @schema type: object
       name: "" # @schema default: ""

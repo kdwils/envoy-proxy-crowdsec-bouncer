@@ -18,7 +18,7 @@ builds:
     binary: envoy-proxy-bouncer
 
 archives:
-  - format: tar.gz
+  - formats: [tar.gz]
     name_template: >-
       {{ .ProjectName }}_
       {{- title .Os }}_
@@ -67,12 +67,8 @@ release:
     owner: kdwils
     name: envoy-proxy-crowdsec-bouncer
   header: |
-    - Added configurable HTTP server timeouts (`httpReadTimeout`, `httpWriteTimeout`, `httpIdleTimeout`, `httpMaxHeaderBytes`) and per-IP rate limiter tuning (`rateLimitRequestsPerSecond`, `rateLimitBurst`, `rateLimitTTL`, `rateLimitCleanupInterval`) under the `server` config block.
-    - Fixed cache cleanup to reduce lock contention by collecting expired keys under a read lock before deleting.
-    - Fixed per-IP rate limiter memory growth by evicting stale limiter entries based on TTL.
-    - Fixed webhook dispatches to respect the caller context cancellation instead of using a detached background context.
-    - Added Helm Grafana dashboard ConfigMap to render `grafana.dashboard.annotations` when set.
-    - Added CrowdSec v1.8.2 to the tested image matrix.
-    - Builder image updated to Go 1.27.3, bumped packages to CrowdSec v1.8.2
+    - Added the Envoy request ID to custom denied page templates as `.Request.ID`.
+    - Fixed LAPI decision-stream recovery after EOF and stalled responses.
+    - Added `bouncer.httpTimeout` (default `20s`) and `bouncer.syncTimeout` (default `40s`) to bound LAPI requests and detect stale decision streams.
   footer: |
     **Full Changelog**: https://github.com/kdwils/envoy-proxy-crowdsec-bouncer/compare/{{ .PreviousTag }}...{{ .Tag }}
