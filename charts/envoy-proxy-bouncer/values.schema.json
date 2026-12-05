@@ -54,6 +54,10 @@
                             "default": true,
                             "type": "boolean"
                         },
+                        "httpTimeout": {
+                            "default": "20s",
+                            "type": "string"
+                        },
                         "lapiURL": {
                             "default": "http://crowdsec-service:8080",
                             "type": "string"
@@ -68,6 +72,10 @@
                         },
                         "name": {
                             "default": "envoy-proxy-crowdsec-bouncer",
+                            "type": "string"
+                        },
+                        "syncTimeout": {
+                            "default": "40s",
                             "type": "string"
                         },
                         "tickerInterval": {
@@ -271,13 +279,17 @@
                             "default": 8080,
                             "type": "integer"
                         },
+                        "httpIdleTimeout": {
+                            "default": "120s",
+                            "type": "string"
+                        },
+                        "httpMaxHeaderBytes": {
+                            "default": 1048576,
+                            "type": "integer"
+                        },
                         "httpPort": {
                             "default": 8081,
                             "type": "integer"
-                        },
-                        "logLevel": {
-                            "default": "info",
-                            "type": "string"
                         },
                         "httpReadTimeout": {
                             "default": "5s",
@@ -287,28 +299,24 @@
                             "default": "10s",
                             "type": "string"
                         },
-                        "httpIdleTimeout": {
-                            "default": "120s",
+                        "logLevel": {
+                            "default": "info",
                             "type": "string"
-                        },
-                        "httpMaxHeaderBytes": {
-                            "default": 1048576,
-                            "type": "integer"
-                        },
-                        "rateLimitRequestsPerSecond": {
-                            "default": 10.0,
-                            "type": "number"
                         },
                         "rateLimitBurst": {
                             "default": 20,
                             "type": "integer"
                         },
-                        "rateLimitTTL": {
-                            "default": "5m",
-                            "type": "string"
-                        },
                         "rateLimitCleanupInterval": {
                             "default": "1m",
+                            "type": "string"
+                        },
+                        "rateLimitRequestsPerSecond": {
+                            "default": 10,
+                            "type": "number"
+                        },
+                        "rateLimitTTL": {
+                            "default": "5m",
                             "type": "string"
                         }
                     }

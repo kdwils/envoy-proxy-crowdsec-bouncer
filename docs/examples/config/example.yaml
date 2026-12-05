@@ -37,6 +37,8 @@ bouncer:
   lapiURL: "http://crowdsec:8080"
   metrics: false
   tickerInterval: "10s"
+  httpTimeout: "20s"
+  syncTimeout: "40s"
   metricsInterval: "15m"
   banStatusCode: 403
   tls:
