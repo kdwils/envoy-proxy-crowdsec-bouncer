@@ -1,9 +1,9 @@
 module github.com/kdwils/envoy-proxy-bouncer
 
-go 1.27.1
+go 1.27.3
 
 require (
-	github.com/crowdsecurity/crowdsec v1.8.2
+	github.com/crowdsecurity/crowdsec v1.8.3
 	github.com/crowdsecurity/go-cs-bouncer v0.0.21
 	github.com/crowdsecurity/go-cs-lib v0.0.25
 	github.com/envoyproxy/go-control-plane/envoy v1.40.0
