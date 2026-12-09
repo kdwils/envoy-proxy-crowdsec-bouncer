@@ -23,20 +23,25 @@
 
 The following CrowdSec versions are covered by the functional test matrix. Other versions may work but have not been validated.
 
-| CrowdSec Version | Status | Role |
-|------------------|--------|------|
-| v1.7.0           | ✅ | Oldest supported (floor of previous minor) |
-| v1.7.8           | ✅ | Latest patch of previous minor |
-| v1.8.0           | ✅ | Floor of current minor |
-| v1.8.3           | ✅ | Latest patch of current minor |
+| CrowdSec Version | Status |
+|------------------|--------|
+| v1.7.0           | ✅ |
+| v1.7.2           | ✅ |
+| v1.7.3           | ✅ |
+| v1.7.4           | ✅ |
+| v1.7.6           | ✅ |
+| v1.7.7           | ✅ |
+| v1.7.8           | ✅ |
+| v1.8.0           | ✅ |
+| v1.8.1           | ✅ |
+| v1.8.2           | ✅ |
+| v1.8.3           | ✅ |
 
 ### Functional test version policy
 
-- Only the two newest CrowdSec minors are tested.
-- Each tested minor runs two images: its first release (`.0`, the compatibility floor) and its latest patch.
-- Intermediate patches are not tested; patch releases are expected to be backwards compatible.
-- When a new patch lands, replace the previous latest patch of that minor. When a new minor lands, add its `.0` and latest patch, and drop the oldest minor.
-- Dropping a minor from the matrix is noted in the release notes.
+- The two newest CrowdSec minor releases are tested.
+- Every patch release within those minors is tested.
+- When a new minor is released, its patches are added and the oldest minor is removed from the matrix entirely.
 
 ## How It Works
 
