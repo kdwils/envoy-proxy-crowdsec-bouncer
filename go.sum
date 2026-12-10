@@ -29,8 +29,8 @@ github.com/cpuguy83/dockercfg v0.3.2/go.mod h1:sugsbF4//dDlL/i+S+rtpIWp+5h0BHJHf
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
 github.com/creack/pty v1.1.24 h1:bJrF4RRfyJnbTJqzRLHzcGaZK1NeM5kTC9jGgovnR1s=
 github.com/creack/pty v1.1.24/go.mod h1:08sCNb52WyoAwi2QDyzUCTgcvVFhUzewun7wtTfvcwE=
-github.com/crowdsecurity/crowdsec v1.8.2 h1:AiLb5cvmGsXmsHxjmBgcv+U3j/renaT4xIeGAj3+1aU=
-github.com/crowdsecurity/crowdsec v1.8.2/go.mod h1:aj2F1dUo5ePuNoiEW2fpXXalzT4E38J75FccHkZRz+o=
+github.com/crowdsecurity/crowdsec v1.8.3 h1:OoFfbx9JBJmjDLreCT56dgs5WmFmfI96ih3dICOPTpo=
+github.com/crowdsecurity/crowdsec v1.8.3/go.mod h1:Dq+u6w6EhA0ayPPzVUiis/cAGHUL75LH1i4XEhRrTpo=
 github.com/crowdsecurity/go-cs-bouncer v0.0.21 h1:arPz0VtdVSaz+auOSfHythzkZVLyy18CzYvYab8UJDU=
 github.com/crowdsecurity/go-cs-bouncer v0.0.21/go.mod h1:4JiH0XXA4KKnnWThItUpe5+heJHWzsLOSA2IWJqUDBA=
 github.com/crowdsecurity/go-cs-lib v0.0.25 h1:Ov6VPW9yV+OPsbAIQk1iTkEWhwkpaG0v3lrBzeqjzj4=

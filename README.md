@@ -21,7 +21,7 @@
 
 ## Supported CrowdSec Versions
 
-The following CrowdSec versions have been tested. Other versions may work but have not been validated.
+The following CrowdSec versions are covered by the functional test matrix. Other versions may work but have not been validated.
 
 | CrowdSec Version | Status |
 |------------------|--------|
@@ -35,6 +35,13 @@ The following CrowdSec versions have been tested. Other versions may work but ha
 | v1.8.0           | ✅ |
 | v1.8.1           | ✅ |
 | v1.8.2           | ✅ |
+| v1.8.3           | ✅ |
+
+### Functional test version policy
+
+- The two newest CrowdSec minor releases are tested.
+- Every patch release within those minors is tested.
+- When a new minor is released, its patches are added and the oldest minor is removed from the matrix entirely.
 
 ## How It Works
 
